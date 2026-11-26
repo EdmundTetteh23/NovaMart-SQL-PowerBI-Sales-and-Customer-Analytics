@@ -55,10 +55,14 @@ All five core business questions from the case study brief were queried and veri
 
 ## Dashboards and Visualizations
 ### Dashboard 1
+Revenue: Highlights executive KPIs (₦189.81M revenue, 12.5K orders, 17K units, 1.2K customers), category and size splits led by Wellness (₦73M) and Large bundles (₦67.0M), monthly revenue movement (dipping in June, peaking at ₦17.4M in October), and ticket ratings by resolution status
 <img width="599" height="449" alt="Page 1 - Revenue" src="https://github.com/user-attachments/assets/4159ee8f-ef1e-4ba0-b9c5-72632ae1ecd9" />
+
+Units: Mirrors the core KPIs and support ratings while shifting to unit volume, led by Wellness (6.8K units) and Large bundles (6.1K units), with monthly volume bottoming out in June (1,085) and hitting 1,593 in October.
 <img width="598" height="447" alt="Page 1 - Units" src="https://github.com/user-attachments/assets/29350f3f-d75d-47ef-949e-fcd600482cbf" />
 
 ### Dashboard 2
+Geographic & Loyalty Tier Analysis: Deep dive into regional and customer segment performance showing top cities by units sold (Port Harcourt, Enugu, Lagos, Ibadan, Kano), revenue share by loyalty tier (Silver at 59%, Gold at 31%, Platinum at 10%), and a city-by-tier distribution treemap across major Nigerian cities.
 <img width="599" height="447" alt="Page 2" src="https://github.com/user-attachments/assets/f38cfdf8-3d3a-4759-848d-fb61af69ea3f" />
 
 ## Key Business Insights
