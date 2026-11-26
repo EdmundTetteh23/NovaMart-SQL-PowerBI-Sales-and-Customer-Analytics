@@ -2,7 +2,17 @@
 NovaMart is an end-to-end subscription and customer analytics project for a digital-first Nigerian lifestyle subscription company offering curated wellness, essentials, snacks, and tech bundles. Restored in PostgreSQL and modeled in Power BI, the solution turns raw order, payment, customer, and support ticket data into clear performance metrics, interactive dashboards, and actionable retention and product recommendations.
 
 > **This is both an SQL analysis project and a Power BI reporting project.** The original SQL script and editable Power BI report are included below.
-> 
+
+## Table of Contents
+- [Overview](#overview)
+- [Problem Statement and Project Objectives](#Problem-Statement-and-Project-Objectives)
+- [SQL Analysis](#SQL-Analysis)
+- [Data Model and Relationships](#Data-Model-and-Relationships)
+- [Dashboards and Visualizations](#Dashboards-and-Visualizations)
+- [Key Business Insights](#Key-Business-Insights)
+- [Strategic Recommendations](#Strategic-Recommendations)
+- [Tech Stack](#Tech-Stack)
+
 ## Overview
 NovaMart operates 100% online across major Nigerian cities, delivering personalized subscription bundles and one-time orders while tracking customer loyalty and support interactions digitally. Despite rapid growth, leadership lacked standardized KPIs, clean payment filtering, and unified reporting across product performance, customer loyalty tiers, and support ticket ratings. This project establishes a PostgreSQL analytical baseline and an interactive Power BI reporting suite with dynamic metric switching (Revenue vs. Units Sold).
 
@@ -16,9 +26,6 @@ NovaMart scaled quickly without centralized visibility into which bundles drive 
 - Loyalty & Geographic Segmentation: Evaluate spending and subscription volume across loyalty tiers (Silver, Gold, Platinum) and major Nigerian cities (Port Harcourt, Enugu, Lagos, Ibadan, Kano, Abuja).
 - Support Feedback & Resolution Tracking: Connect customer support issue types and resolution statuses (Escalated, Resolved, Pending) to ticket ratings to pinpoint friction points.
 - SQL Exploration & Executive Reporting: Answer core business questions in PostgreSQL and deliver an interactive Power BI dashboard for weekly and monthly monitoring.
-
-## Data Model and Relationships
-<img width="932" height="470" alt="Data Model" src="https://github.com/user-attachments/assets/14bc7fd2-8fe2-4e7d-ae36-2f7b14f004ac" />
 
 ## SQL Analysis
 All five core business questions from the case study brief were queried and verified in PostgreSQL:
@@ -38,3 +45,35 @@ All five core business questions from the case study brief were queried and veri
 - Issue types with the lowest ratings
 <img width="1051" height="640" alt="5" src="https://github.com/user-attachments/assets/09f6070a-c6d6-470c-b846-316682b9fe1b" />
 
+## Data Model and Relationships
+- subscriptions: Stores central transactional metrics (subscription_id, order_date, quantity, unit_price, discount, total_value, Revenue, Units Sold) linked via keys (subscription_id, customer_id, bundle_id).
+- payments: Captures payment transaction details and outcomes (payment_id, subscription_id, payment_date, payment_method, payment_status, is_successful).
+- bundles: Details subscription bundle attributes and availability (bundle_id, bundle_name, category, bundle_size, unit_price, is_active).
+- customers: Tracks customer profile and loyalty attributes (customer_id, first_name, last_name, email, gender, birth_year, city, loyalty_tier).
+- support_tickets: Logs customer support issues, ratings, and resolution states (ticket_id, customer_id, submission_date, issue_type, rating, resolution_status).
+<img width="932" height="470" alt="Data Model" src="https://github.com/user-attachments/assets/14bc7fd2-8fe2-4e7d-ae36-2f7b14f004ac" />
+
+## Dashboards and Visualizations
+### Dashboard 1
+<img width="599" height="449" alt="Page 1 - Revenue" src="https://github.com/user-attachments/assets/4159ee8f-ef1e-4ba0-b9c5-72632ae1ecd9" />
+<img width="598" height="447" alt="Page 1 - Units" src="https://github.com/user-attachments/assets/29350f3f-d75d-47ef-949e-fcd600482cbf" />
+
+### Dashboard 2
+<img width="599" height="447" alt="Page 2" src="https://github.com/user-attachments/assets/f38cfdf8-3d3a-4759-848d-fb61af69ea3f" />
+
+## Key Business Insights
+- Wellness & Essentials Anchor Demand: Wellness (₦73M, 6.8K units) and Essentials (₦59M, 5.4K units) account for the vast majority of NovaMart's revenue and unit volume, while Tech (₦14M, 1.2K units) represents a much smaller niche.
+- Balanced Bundle Sizing Across Tiers: Revenue and units are distributed fairly evenly across Large (35%), Small (33%), and Medium (31–32%) bundles, showing customers buy across sizes rather than relying on a single format.
+- Silver Drives Volume Revenue, Platinum Is High-Value: Silver members generate ₦112.0M (59% of loyalty revenue) with high counts across every major city, while Platinum contributes ₦18.1M (10%) from a smaller member base.
+- Broad Multi-City Footprint & Q4 Momentum: Demand is well distributed across Port Harcourt, Enugu, Lagos, Ibadan, and Kano, with revenue and unit sales rebounding strongly after June to peak in October (₦17.4M / 1,593 units).
+Support Ratings Hover Around 3.6–3.7: Average ratings sit between 3.6 and 3.7 across Escalated, Resolved, and Pending tickets, signaling room to improve post-resolution satisfaction.
+
+## Strategic Recommendations
+- Expand High-Performing Wellness & Essentials Offers: Focus on Wellness and Essentials bundles, as these are performing well. Encourage repeat purchases through refill offers and relevant cross-selling opportunities, while reviewing the pricing and positioning of Tech bundles to understand how to improve customer uptake.
+- Build a Clear Upgrade Path from Silver to Platinum: Introduce structured perks, early access, or bundle incentives that move high-engagement Silver subscribers up into Gold and Platinum tiers.
+- Align Campaigns & Stocking with Q3–Q4 Peaks: Increase inventory readiness and retention campaigns ahead of the August–October ramp-up, while accounting for partial-period reporting in June.
+- Address Failed Payments & Ticket Friction: Audit payment failure reasons by payment method to recover lost renewals, and review lowest-rated ticket issue types and Pending/Resolved workflows to lift ratings above 3.7.
+
+## Tech Stack
+Database & SQL: PostgreSQL (SELECT, WHERE, GROUP BY, JOIN, aggregations, filtering on payment status and active bundles)
+Data Modeling and Data Visualization: Microsoft Power BI Desktop
